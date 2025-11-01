@@ -1,0 +1,13 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="ru.chetyrelapy.plugins.barcode" >
+4
+5    <uses-sdk android:minSdkVersion="24" />
+6
+7    <application>
+7-->C:\Users\user\Desktop\work\cordova\ionic\gitLapExpertAndroid\4lapympandroid\3.3.1\capacitor-barcode-receiver\android\src\main\AndroidManifest.xml:5:5-7:19
+8
+9        <!-- Plugin doesn't declare activities; it uses BroadcastReceiver inside the app context -->
+10    </application>
+11
+12</manifest>
