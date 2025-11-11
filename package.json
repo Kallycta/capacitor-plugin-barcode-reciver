@@ -1,6 +1,6 @@
 {
   "name": "capacitor-barcode-receiver",
-  "version": "0.1.0",
+  "version": "1.5.1",
   "description": "Capacitor plugin to receive barcode scans via Android Intent (GS1-safe).",
   "type": "module",
   "main": "dist/index.js",
@@ -15,7 +15,7 @@
     "prepare": "npm run build"
   },
   "peerDependencies": {
-    "@capacitor/core": "^5.0.0"
+    "@capacitor/core": "^7.0.0"
   },
   "capacitor": {
     "android": {
@@ -27,5 +27,9 @@
     "url": ""
   },
   "author": "",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@capacitor/core": "^7.4.4",
+    "typescript": "^5.9.3"
+  }
 }

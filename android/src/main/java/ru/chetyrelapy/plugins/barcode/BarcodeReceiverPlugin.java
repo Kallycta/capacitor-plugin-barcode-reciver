@@ -80,6 +80,7 @@ public class BarcodeReceiverPlugin extends Plugin {
         IntentFilter filter = new IntentFilter();
         filter.addAction("com.mertech.barcode.SCAN");
         filter.addAction("android.intent.action.VIEW");
+        filter.addAction("ru.chetyrelapy.live.app");
         filter.addCategory(Intent.CATEGORY_DEFAULT);
 
         try {
