@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="ru.chetyrelapy.plugins.barcode">
-
+          package="ru.chetyrelapy.plugins.barcode">
+    <application>
+        <!-- Static receiver to catch explicit close/disable broadcasts from BIT (Android 7+) -->
+        <receiver
+                android:name=".ZXingCloseReceiver"
+                android:enabled="true"
+                android:exported="true">
+            <intent-filter android:priority="999">
+                <action android:name="com.zxing.scanner.BROADCAST_ON_CLOSE_ACTION" />
+                <action android:name="com.android.scanner.action.DISABLE" />
+                <action android:name="com.android.scanner.DISABLE" />
+                <action android:name="android.intent.action.SCANNER_DISABLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </receiver>
+    </application>
 </manifest>
