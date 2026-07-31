@@ -7,11 +7,127 @@ export interface BarcodeReceiverPlugin {
         success: boolean;
         message?: string;
     }>;
+    enableDebugLogging(options: {
+        enabled: boolean;
+    }): Promise<{
+        success: boolean;
+        enabled: boolean;
+    }>;
+    getRecentLogs(options?: {
+        clear?: boolean;
+    }): Promise<{
+        logs: Array<{
+            level: 'debug' | 'info' | 'warn' | 'error';
+            message: string;
+            context?: string;
+            timestamp: number;
+            extras?: Record<string, unknown>;
+        }>;
+    }>;
+    restartReceiver(): Promise<{
+        success: boolean;
+        message?: string;
+    }>;
+    softResetScanner(options?: {
+        package?: string;
+        className?: string;
+        ordered?: boolean;
+        flags?: number;
+        permission?: string;
+    }): Promise<{
+        success: boolean;
+        message?: string;
+    }>;
+    enableScannerUniversal(options?: {
+        package?: string;
+        className?: string;
+        ordered?: boolean;
+        flags?: number;
+        permission?: string;
+    }): Promise<{
+        success: boolean;
+        message?: string;
+    }>;
+    sendBroadcastIntent(options: {
+        action: string;
+        extras?: Record<string, unknown>;
+        categories?: string[];
+        package?: string;
+        className?: string;
+        ordered?: boolean;
+        flags?: number;
+        permission?: string;
+    }): Promise<{
+        success: boolean;
+        message?: string;
+    }>;
+    debugQueryReceivers(options: {
+        action: string;
+        package?: string;
+        className?: string;
+    }): Promise<{
+        receivers: Array<{
+            packageName?: string;
+            receiverName?: string;
+            permission?: string;
+            exported?: boolean;
+            priority?: number;
+            filterActions?: string[];
+        }>;
+        count: number;
+    }>;
+    configureReceiverActions(options: {
+        actions?: string[];
+        categories?: string[];
+        priority?: number;
+    }): Promise<{
+        success: boolean;
+        actionsCount: number;
+        categoriesCount: number;
+        priority: number;
+    }>;
+    configureInterception(options: {
+        blockActions?: string[];
+        abortOrdered?: boolean;
+        priority?: number;
+    }): Promise<{
+        success: boolean;
+        blockedCount: number;
+        priority: number;
+        abortOrdered: boolean;
+    }>;
+    setAutoEnableOnClose(options: {
+        enabled: boolean;
+        delayMs?: number;
+        package?: string;
+        className?: string;
+        ordered?: boolean;
+        flags?: number;
+        permission?: string;
+    }): Promise<{
+        success: boolean;
+        enabled: boolean;
+        delayMs: number;
+    }>;
+    setPassiveMode(options: {
+        passive: boolean;
+    }): Promise<{
+        success: boolean;
+        passive: boolean;
+    }>;
     addListener(eventName: 'onBarcodeScanned', listenerFunc: (data: {
         barcode: string;
         timestamp: number;
         action?: string;
         type?: string;
+    }) => void): Promise<{
+        remove: () => void;
+    }>;
+    addListener(eventName: 'barcodeLog', listenerFunc: (log: {
+        level: 'debug' | 'info' | 'warn' | 'error';
+        message: string;
+        context?: string;
+        timestamp: number;
     }) => void): Promise<{
         remove: () => void;
     }>;
