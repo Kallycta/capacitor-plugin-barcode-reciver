@@ -15,7 +15,7 @@
     "prepare": "npm run build"
   },
   "peerDependencies": {
-    "@capacitor/core": "^7.0.0"
+    "@capacitor/core": "^8.4.2"
   },
   "capacitor": {
     "android": {
@@ -29,7 +29,10 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "@capacitor/core": "^7.4.4",
+    "@capacitor/core": "^8.4.2",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.4.2"
   }
 }
